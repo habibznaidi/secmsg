@@ -6,7 +6,7 @@ SecMsg est une messagerie en salons (multipoints) : un serveur central, des clie
 Priorité du projet : la **sécurité** (transport chiffré, authentification robuste, validation
 stricte des entrées, journal d'audit) et la **démontrabilité** (tests, CI, preuves pour l'audit).
 
-> ⚠️ À utiliser **uniquement sur vos propres machines / VMs** (cadre du projet).
+
 
 ## Installation (Python ≥ 3.10)
 
