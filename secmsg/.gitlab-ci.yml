@@ -1,0 +1,54 @@
+image: python:3.12-slim
+
+stages:
+  - lint
+  - test
+  - security
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+cache:
+  paths:
+    - .cache/pip
+
+before_script:
+  - pip install -q -e ".[dev]"
+
+ruff:
+  stage: lint
+  script:
+    - ruff check .
+    - ruff format --check .
+
+pytest:
+  stage: test
+  script:
+    - pytest --cov --cov-report=term --cov-report=xml:coverage.xml --junitxml=report.xml
+  coverage: '/TOTAL.*\s+(\d+(?:\.\d+)?)%/'
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
+
+bandit:
+  stage: security
+  script:
+    - bandit -r src -c pyproject.toml
+
+pip-audit:
+  stage: security
+  script:
+    - pip-audit --skip-editable
+
+gitleaks:
+  stage: security
+  image:
+    name: zricethezav/gitleaks:latest
+    entrypoint: [""]
+  before_script: []
+  script:
+    - gitleaks detect --source . --verbose --redact

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+report.xml
+# Données d'exécution : certificat, clé privée, base — ne JAMAIS versionner
+data/*
+!data/.gitkeep
+*.key
+*.db
