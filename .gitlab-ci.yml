@@ -14,7 +14,7 @@ cache:
 
 before_script:
   - pip install -q -e ".[dev]"
-
+pip install -q --upgrade pip
 ruff:
   stage: lint
   script:
